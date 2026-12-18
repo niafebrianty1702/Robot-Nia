@@ -24,3 +24,17 @@ def test_reset_clears_state():
     pid.update(1.0, 0.0, 1.0)
     pid.reset()
     assert pid.integral == 0.0
+
+
+def test_anti_windup_clamps_integral():
+    pid = PID(kp=0.0, ki=1.0, kd=0.0, integral_limit=2.0)
+    for _ in range(100):
+        pid.update(10.0, 0.0, 1.0)
+    assert pid.integral == pytest.approx(2.0)
+
+
+def test_no_limit_integral_grows():
+    pid = PID(kp=0.0, ki=1.0, kd=0.0)
+    for _ in range(10):
+        pid.update(1.0, 0.0, 1.0)
+    assert pid.integral == pytest.approx(10.0)
