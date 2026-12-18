@@ -1,0 +1,18 @@
+# ROS2 build artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# PlatformIO / firmware
+.pio/
+.vscode/
+
+# Lainnya
+*.log
+.DS_Store
